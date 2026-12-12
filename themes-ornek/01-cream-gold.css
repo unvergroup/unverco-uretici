@@ -1,0 +1,150 @@
+/* 01 Cream + Gold — zarif, krem zemin, altın accent, koyu kahve yazı */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --cream: #faf6ec;
+  --cream-deep: #f1e9d2;
+  --gold: #c9a24a;
+  --gold-deep: #a67f2e;
+  --ink: #3b2a12;
+  --ink-soft: #6e5a3c;
+  --line: #e5d7b1;
+}
+
+body {
+  background: var(--cream);
+  color: var(--ink);
+  font-family: 'Georgia', 'Playfair Display', 'Cormorant Garamond', serif;
+  font-weight: 400;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+.page {
+  padding: 60px;
+  background: var(--cream);
+  min-height: 100vh;
+}
+
+.page#cover {
+  background:
+    radial-gradient(circle at 30% 20%, rgba(201, 162, 74, 0.08), transparent 60%),
+    linear-gradient(135deg, #fbf5e4, #f1e4c3);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  border: 8px double var(--gold);
+  padding: 120px 80px;
+}
+
+.page#cover h1 {
+  font-family: 'Playfair Display', 'Cormorant Garamond', Georgia, serif;
+  font-weight: 700;
+  font-size: 96px;
+  letter-spacing: 0.02em;
+  color: var(--gold-deep);
+  margin-bottom: 20px;
+}
+
+.page#cover .cover-years {
+  font-family: 'Georgia', serif;
+  font-weight: 400;
+  font-size: 42px;
+  color: var(--ink);
+  letter-spacing: 0.3em;
+  margin-top: 16px;
+  margin-bottom: 48px;
+}
+
+.page#cover .cover-theme {
+  font-size: 14px;
+  letter-spacing: 0.25em;
+  color: var(--ink-soft);
+  text-transform: uppercase;
+  margin-top: 40px;
+}
+
+h1 { font-weight: 700; font-size: 56px; color: var(--gold-deep); margin-bottom: 20px; }
+h2 { font-weight: 600; font-size: 38px; color: var(--gold-deep); margin-bottom: 20px; border-bottom: 2px solid var(--gold); padding-bottom: 8px; display: inline-block; }
+h3 { font-weight: 600; font-size: 18px; color: var(--ink); margin-bottom: 12px; margin-top: 20px; letter-spacing: 0.05em; text-transform: uppercase; }
+p { font-size: 16px; color: var(--ink); margin-bottom: 14px; }
+
+a { color: var(--gold-deep); text-decoration: none; border-bottom: 1px dotted var(--gold); }
+a:hover { color: var(--ink); }
+
+.month-header, .month-days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+  margin-bottom: 20px;
+}
+.month-header div {
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--gold-deep);
+  text-align: center;
+  padding: 10px 4px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--gold);
+}
+.day-cell {
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  padding: 10px;
+  min-height: 88px;
+  background: #fffdf6;
+}
+
+.week-links, .week-days { display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0; }
+.week-links a, .week-days a {
+  color: var(--gold-deep);
+  font-size: 14px;
+  padding: 8px 18px;
+  border: 1px solid var(--gold);
+  border-radius: 24px;
+  background: #fff8e1;
+  border-bottom: 1px solid var(--gold);
+}
+
+.time-slots {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 32px;
+  border-top: 1px solid var(--line);
+}
+.time-slots .slot {
+  padding: 12px 4px;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+
+.checklist ul { list-style: none; padding: 0; }
+.checklist li {
+  padding: 10px 0;
+  border-bottom: 1px dotted var(--line);
+  font-size: 15px;
+  color: var(--ink);
+}
+
+.mood-options { font-size: 24px; letter-spacing: 12px; margin: 12px 0; color: var(--gold-deep); }
+
+.goals textarea, .review textarea, .notes textarea {
+  font-family: inherit;
+  font-size: 15px;
+  color: var(--ink);
+  background: #fffdf6;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  padding: 14px;
+  width: 100%;
+  min-height: 120px;
+  resize: vertical;
+}
+
+table { width: 100%; border-collapse: collapse; margin-bottom: 24px; font-size: 13px; }
+th, td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; }
+th { font-weight: 600; background: #f3e9c9; color: var(--gold-deep); letter-spacing: 0.05em; text-transform: uppercase; font-size: 12px; }

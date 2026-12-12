@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="{{ lang }}">
+<head>
+<meta charset="utf-8">
+<title>{{ L.cover_title }} {{ year }}</title>
+<link rel="stylesheet" href="themes/embedded_fonts.css">
+<link rel="stylesheet" href="themes/{{ theme }}.css">
+<style>
+@page { margin: 0; }
+body.size-ipad { width: 1620px; }
+body.size-a4 { width: 210mm; }
+body.size-a5 { width: 148mm; }
+body.size-letter { width: 8.5in; }
+body.size-ipad { page: ipad; }
+body.size-a4 { page: a4size; }
+body.size-a5 { page: a5size; }
+body.size-letter { page: lettersize; }
+@page ipad { size: 1620px 2160px; }
+@page a4size { size: A4; }
+@page a5size { size: A5; }
+@page lettersize { size: letter; }
+.page { page-break-after: always; min-height: 100vh; padding: 48px; box-sizing: border-box; }
+body.size-a5 .page { padding: 28px; }
+body.size-a5 h1 { font-size: 36px !important; }
+body.size-a5 h2 { font-size: 22px !important; }
+body.size-a5 .month-days .day-cell { min-height: 56px; font-size: 11px; }
+body.size-a5 .page#cover h1 { font-size: 48px !important; }
+body.size-a5 .page#cover .cover-years { font-size: 22px !important; }
+.month-header, .month-days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+.month-days .day-cell { min-height: 90px; border: 1px solid currentColor; opacity: 0.85; padding: 6px; font-size: 14px; }
+.month-days .day-cell.empty { opacity: 0.1; border-style: dashed; }
+.month-days .day-cell a { text-decoration: none; color: inherit; font-weight: 600; }
+.week-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; margin: 16px 0; }
+.week-grid .wday { border: 1px solid currentColor; padding: 10px; min-height: 180px; }
+.week-grid .wday .wd-name { font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; }
+.week-grid .wday .wd-date { font-size: 24px; font-weight: 700; margin: 4px 0 8px; }
+.week-grid .wday a { text-decoration: none; color: inherit; display: block; }
+.time-slots { display: flex; flex-direction: column; margin-bottom: 20px; }
+.time-slots .slot { border-bottom: 1px solid currentColor; padding: 8px 4px; opacity: 0.6; font-size: 13px; }
+.notebox { border: 1px dashed currentColor; min-height: 100px; padding: 12px; opacity: 0.6; margin-top: 6px; }
+.notebox.lg { min-height: 160px; }
+.checklist ul { list-style: none; padding: 0; }
+.checklist li { padding: 8px 0; border-bottom: 1px dotted currentColor; opacity: 0.6; font-size: 14px; }
+.mood-options { font-size: 24px; letter-spacing: 8px; }
+.habit-table { width: 100%; border-collapse: collapse; font-size: 10px; }
+.habit-table th, .habit-table td { border: 1px solid currentColor; padding: 3px; text-align: center; opacity: 0.7; }
+.habit-table th.off, .habit-table td.off { opacity: 0.1; background: transparent; }
+.budget-table { width: 100%; border-collapse: collapse; margin-bottom: 20px; }
+.budget-table th, .budget-table td { border: 1px solid currentColor; padding: 10px; }
+.day-header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 14px; padding-bottom: 8px; border-bottom: 1px solid currentColor; }
+.day-header h2 { margin: 0; }
+.day-header .date-small { font-size: 14px; opacity: 0.7; }
+.nav-up a { font-size: 12px; opacity: 0.6; text-decoration: none; color: inherit; }
+</style>
+</head>
+<body class="size-{{ format }}">
+
+<!-- Cover -->
+<div class="page" id="cover">
+  <h1>{{ L.cover_title }}</h1>
+  <h2 class="cover-years">{{ year }}</h2>
+  <p class="cover-theme">{{ L.theme_label }}: {{ L.theme_names[theme] }}</p>
+</div>
+
+<!-- What's inside -->
+<div class="page" id="whats-inside">
+  <h2>{{ L.whats_inside }}</h2>
+  <h3>{{ L.coverage_title }} — {{ year }}</h3>
+  <ul>
+    <li>12 {{ L.monthly }} ({{ L.year_at_glance }})</li>
+    <li>{{ cal.total_weeks }} {{ L.weekly }}</li>
+    <li>{{ cal.total_days }} {{ L.daily }}</li>
+    <li>{{ L.habits }}, {{ L.budget }}, {{ L.focus }}</li>
+    <li>{{ L.contents_lines[4] if L.contents_lines[4] }}</li>
+    <li>{{ L.contents_lines[5] if L.contents_lines[5] }}</li>
+  </ul>
+</div>
+
+<!-- Year overview -->
+<div class="page" id="year-overview">
+  <h2>{{ L.year_at_glance }} {{ year }}</h2>
+  <ul>
+  {% for mo in cal.months %}
+    <li><a href="#{{ mo.id }}">{{ mo.name }} {{ year }}</a></li>
+  {% endfor %}
+  </ul>
+</div>
+
+<!-- Monthly spreads -->
+{% for mo in cal.months %}
+<div class="page" id="{{ mo.id }}">
+  <div class="nav-up"><a href="#year-overview">↑ {{ L.year_at_glance }}</a></div>
+  <h2>{{ mo.name }} {{ year }}</h2>
+  <div class="month-grid">
+    <div class="month-header">
+    {% for d in range(7) %}
+      <div>{{ L.days[d] }}</div>
+    {% endfor %}
+    </div>
+    <div class="month-days">
+    {% for cell in mo.cells %}
+      {% if cell %}
+        {% set day_doy = mo.first_doy + cell - 1 %}
+        <div class="day-cell"><a href="#day-{{ year }}-{{ '%03d' % day_doy }}">{{ cell }}</a></div>
+      {% else %}
+        <div class="day-cell empty"></div>
+      {% endif %}
+    {% endfor %}
+    </div>
+  </div>
+</div>
+{% endfor %}
+
+<!-- Weekly spreads -->
+{% for wk in cal.weeks %}
+<div class="page" id="{{ wk.id }}">
+  <div class="nav-up"><a href="#year-overview">↑ {{ L.year_at_glance }}</a></div>
+  <h2>{{ L.weekly }} {{ wk.num }} — {{ wk.start_str }} – {{ wk.end_str }}</h2>
+  <div class="week-grid">
+    {% for wd in wk.days %}
+      <div class="wday">
+        <div class="wd-name">{{ wd.day_name }}</div>
+        <div class="wd-date">
+          {% if wd.in_year %}
+            <a href="#{{ wd.day_id }}">{{ wd.day_num }}</a>
+          {% else %}
+            <span style="opacity:0.3;">{{ wd.day_num }}</span>
+          {% endif %}
+        </div>
+        <div class="notebox"></div>
+      </div>
+    {% endfor %}
+  </div>
+  <h3>{{ L.goals }}</h3><div class="notebox lg"></div>
+  <h3>{{ L.review }}</h3><div class="notebox lg"></div>
+</div>
+{% endfor %}
+
+<!-- Daily spreads -->
+{% for day in cal.days %}
+<div class="page" id="{{ day.id }}">
+  <div class="nav-up"><a href="#{{ day.month_id }}">↑ {{ day.month_name }} {{ year }}</a></div>
+  <div class="day-header">
+    <h2>{{ day.weekday_name }}, {{ day.date_label }}</h2>
+    <span class="date-small">{{ L.daily }} {{ day.doy }} / {{ cal.total_days }}</span>
+  </div>
+  <div class="time-slots">
+  {% for h in range(5, 24) %}
+    <div class="slot">{{ '%02d' % h }}:00</div>
+  {% endfor %}
+  </div>
+  <div class="checklist">
+    <h3>{{ L.tasks }}</h3>
+    <ul>
+      {% for _ in range(6) %}<li>☐ ________________________________________</li>{% endfor %}
+    </ul>
+  </div>
+  <div class="mood">
+    <h3>{{ L.mood }}</h3>
+    <div class="mood-options">☐ ☐ ☐ ☐ ☐</div>
+  </div>
+  <div class="notes">
+    <h3>{{ L.notes }}</h3>
+    <div class="notebox lg"></div>
+  </div>
+</div>
+{% endfor %}
+
+<!-- Habits (per month with correct day count) -->
+<div class="page" id="habits">
+  <h2>{{ L.habits }} — {{ year }}</h2>
+  {% for mo in cal.months %}
+  <h3 style="margin-top:14px;">{{ mo.name }}</h3>
+  <table class="habit-table">
+    <tr>
+      <th></th>
+      {% for d in range(1, 32) %}
+        <th class="{% if d > mo.days_in_month %}off{% endif %}">{{ d }}</th>
+      {% endfor %}
+    </tr>
+    {% for h in range(5) %}
+    <tr>
+      <td style="text-align:left;">______</td>
+      {% for d in range(1, 32) %}
+        <td class="{% if d > mo.days_in_month %}off{% endif %}"></td>
+      {% endfor %}
+    </tr>
+    {% endfor %}
+  </table>
+  {% endfor %}
+</div>
+
+<!-- Budget -->
+<div class="page" id="budget">
+  <h2>{{ L.budget }} — {{ year }}</h2>
+  <h3>{{ L.income }}</h3>
+  <table class="budget-table">
+    <tr><th>Source</th><th>Planned</th><th>Actual</th><th>Difference</th></tr>
+    {% for _ in range(6) %}<tr><td>______</td><td>______</td><td>______</td><td>______</td></tr>{% endfor %}
+  </table>
+  <h3>{{ L.expenses }}</h3>
+  <table class="budget-table">
+    <tr><th>Category</th><th>Planned</th><th>Actual</th><th>Difference</th></tr>
+    {% for _ in range(10) %}<tr><td>______</td><td>______</td><td>______</td><td>______</td></tr>{% endfor %}
+  </table>
+  <h3>{{ L.savings }}</h3>
+  <table class="budget-table">
+    <tr><th>Goal</th><th>Target</th><th>Current</th><th>%</th></tr>
+    {% for _ in range(4) %}<tr><td>______</td><td>______</td><td>______</td><td>______</td></tr>{% endfor %}
+  </table>
+</div>
+
+<!-- Focus -->
+<div class="page" id="focus">
+  <h2>{{ L.focus }} — {{ year }}</h2>
+  <h3>{{ L.brain_dump }}</h3><div class="notebox lg"></div>
+  <h3>{{ L.top_goals }}</h3>
+  <ol><li>________________________________________</li><li>________________________________________</li><li>________________________________________</li></ol>
+  <h3>{{ L.energy_meter }}</h3><p>{{ L.energy_scale }}</p>
+  <div class="notebox"></div>
+</div>
+
+</body>
+</html>
